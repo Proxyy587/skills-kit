@@ -17,7 +17,7 @@ Third-party skills I use but don't copy are listed in [third-party.md](third-par
 ## Install
 
 ```sh
-git clone https://github.com/<you>/skills-kit && cd skills-kit
+git clone https://github.com/Proxyy587/skills-kit && cd skills-kit
 ./install.sh        # symlinks into ~/.claude/skills; edits in the repo apply immediately
 ```
 
