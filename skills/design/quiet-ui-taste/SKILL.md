@@ -1,38 +1,40 @@
 ---
 name: quiet-ui-taste
-description: Design UI that feels calm and premium, not AI-generated. Tonal surfaces without borders, one neutral primary button, one motion per interaction kind, short lowercase copy. Use when building or restyling components, pages or settings screens, or when the user says "cleaner", "less slop", "more premium" or "quieter".
+description: Craft calm, premium product UI (apps, dashboards, settings, chat, tools) that doesn't look AI-generated. Tonal surfaces instead of borders and shadows, one primary action, a small token system, one motion per interaction kind, every state designed, accessible by default. Use when building, restyling or reviewing app screens and components, or when the user says "cleaner", "less slop", "more premium", "quieter" or "feels off". For marketing/brand pages pair it with frontend-design.
 ---
 
 # Quiet UI taste
 
-A feel to apply, in addition to any project design doc. If the project's own design rules conflict with this, the project wins.
+Premium product UI is mostly **restraint plus consistency**: few tokens, used the same way everywhere, with every state finished. Slop is the opposite: many one-off decisions, decoration standing in for hierarchy, and only the happy path drawn.
 
-## 1. Separate by tone, not by lines
-- Build a dark ladder in small steps: ground, raised (about +6–8% ink), hover (about +12%).
-- Use a tone change **or** a border, never both. Menus and popovers get no border and no shadow.
-- Shadows only for things that truly float, and mostly in light themes.
-- Text has three levels only: primary, secondary (~66%), tertiary (~54%). Never add a fourth.
+If the project has its own design doc or tokens, **they win**. This skill tunes feel inside them.
 
-## 2. One primary action
-- Primary button: a neutral pill that inverts the surface (light fill, dark text on dark UI). Hover darkens slightly.
-- Secondary: a faint tonal pill.
-- Disabled: lower fill and text contrast. Don't fade the whole control.
-- Accent colour marks state only (on, focus, selected), never decoration. Status colours mean status.
+## When to use which skill
+- **App/product UI** (this skill): screens people work in, repeatedly.
+- **Marketing/brand pages**: use `frontend-design` (a point of view per brief). Take only §Anti-slop from here.
 
-## 3. Shape
-- Small radius ladder, e.g. 6 / 8 / 12 / 14 / 16. Pick from it, don't invent values.
-- Buttons and chips are capsules. Inner radius = outer radius minus the inset.
+## Workflow
+1. **Read before drawing.** Find existing tokens, components and the stack. Reuse them. Never add a second way to do something that already exists (a second button style, a second modal motion, a second grey).
+2. **Name the job** of the screen in one line (what the person comes to do) and the one primary action. Everything else is secondary.
+3. **Pick from the scales** in [tokens](references/tokens.md): surfaces, ink levels, radii, spacing, type. Don't invent values.
+4. **Design the states**, not just the success view: empty, loading, error, partial, long text, disabled, offline. See [states and access](references/states-and-access.md).
+5. **Motion last, minimal**, from [motion](references/motion.md): one pattern per kind.
+6. **Build components** following [components](references/components.md).
+7. **Audit** with [anti-slop](references/anti-slop.md): screenshot every surface in light + dark at normal and smallest size, list defects ranked, fix, re-capture. Don't declare done from the code alone.
 
-## 4. Motion: one per kind
-- Durations from a short set: 50 / 100 / 150 / 200 / 300 ms.
-- One default ease: quick ease-out, `cubic-bezier(0.22, 1, 0.36, 1)`.
-- One dialog motion, one popover motion, one press (scale ~0.97, tiny overshoot on release), one content swap. Every surface reuses them.
-- No idle loops, no layout-property animation, and honour reduced motion by keeping only fades.
+## The ten principles
+1. **Tone, not lines.** Separate regions with small shade steps. A border *or* a tone change, never both. Floating dark surfaces get neither shadow nor border.
+2. **Three ink levels.** Primary, secondary (~65%), tertiary (~55%). Each must clear contrast on every surface it sits on. No fourth level.
+3. **One primary action per view,** drawn as a neutral inverted pill. Accent colour is for state (on, selected, focus), never decoration.
+4. **Small scales.** One radius ladder, one spacing scale (4-based), one type scale (≤3 weights). Nested radius = outer − inset.
+5. **One motion per kind.** One dialog, one popover, one press, one swap, one list-insert. All reuse shared tokens. Under 300 ms. No idle loops except a genuine "working" indicator.
+6. **Words are short and concrete.** A label names, it doesn't explain. Sentence case. Describe results ("sorted 63 emails"), not hype ("working hard!").
+7. **Every state is designed.** Empty states teach, errors say what happened and what to do, loading matches final layout.
+8. **Touch and keyboard are first-class.** 44px targets on coarse pointers, hover-only affordances always have a touch equivalent, visible neutral focus ring, full keyboard paths.
+9. **Spend personality once.** One memorable element (a mascot, a pixel icon set, a signature transition). Everything around it is plain.
+10. **Verify visually.** Screenshots and a contrast check beat opinion. Keep an approved baseline set to diff against.
 
-## 5. Words
-- Lowercase brand, sentence-case everything else, very few words. A label names a thing; it doesn't explain it.
-- Calm and concrete: "sorted 63 emails", not "Your assistant is hard at work!".
-- At most one playful moment (a mascot, an illustration). The rest stays plain.
-
-## 6. Check yourself
-Screenshot every surface in light and dark, at normal and smallest size. List what's wrong, fix it, and compare before and after. Reject anything that is a gradient blob, a glow, stacked cards-in-cards or emoji used as icons.
+## Output habits
+- Say which tokens/components you reused and what you added (and why none existed).
+- Report defects found in the audit as: what is wrong → fix → status.
+- Never ship placeholder gradient blobs, emoji icons, lorem or fake round-number metrics.
