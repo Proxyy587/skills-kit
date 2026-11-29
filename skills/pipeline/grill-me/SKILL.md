@@ -1,6 +1,7 @@
 ---
 name: grill-me
 description: Interview the user relentlessly about a plan, idea or design until every branch of the decision tree is resolved, one question at a time with a recommended answer. Use when the user has a rough idea, says "grill me", "stress-test this", "poke holes", or before writing a spec or plan.
+disable-model-invocation: true
 ---
 
 # Grill me
@@ -17,4 +18,4 @@ Turn a vague idea into resolved decisions *before* any spec, ticket or code. Rep
 7. Stop when the remaining questions wouldn't change what gets built. Typically 8–20 questions; say how many are left.
 
 ## Output
-When done, print a **Decisions list**: `decision · choice · why` (one line each), then **Open questions** and **Explicitly out of scope**. Offer to save it as `docs/decisions.md` and hand it to `spec-from-idea`.
+When done, print a **Decisions list**: `decision · choice · why` (one line each), then **Open questions** and **Explicitly out of scope**. Offer to save it as `docs/decisions.md` and hand it to `ship-loop` (spec step).

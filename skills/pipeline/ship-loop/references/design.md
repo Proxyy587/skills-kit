@@ -1,8 +1,3 @@
----
-name: design-from-reference
-description: Turn reference images (screenshots from Twitter, Dribbble, competitor apps) into a written docs/DESIGN.md spec and then implement and visually verify against them. Use when the user shares design images to replicate or take inspiration from, or before frontend tickets.
----
-
 # Design from reference
 
 Agents drift when they only "see" an image once. Convert references into a **spec + tokens**, then loop with screenshots.

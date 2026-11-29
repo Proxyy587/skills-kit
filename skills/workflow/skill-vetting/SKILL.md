@@ -1,6 +1,7 @@
 ---
 name: skill-vetting
 description: Check a skill or plugin before adding it to the kit. Licence, full read, overlap with existing skills. Use when asked to install, add or recommend a new skill or plugin.
+disable-model-invocation: true
 ---
 
 # Skill vetting

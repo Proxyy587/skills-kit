@@ -2,21 +2,18 @@
 
 My Claude Code skill kit: a small set of skills I use in every project. Fewer, sharper skills over a big pile.
 
-## Skills
+## Skills (5 total, on purpose)
 
-| Skill | Category | What it does |
+| Skill | Loads | What it does |
 |---|---|---|
-| [quiet-ui-taste](skills/design/quiet-ui-taste) | design | Calm, premium product UI: tokens, motion, components, states, a11y, anti-slop audit (5 reference files) |
-| [grill-me](skills/pipeline/grill-me) | pipeline | One-question-at-a-time interview with recommended answers |
-| [spec-from-idea](skills/pipeline/spec-from-idea) | pipeline | Idea + decisions → ≤2-page `docs/SPEC.md` with cut line |
-| [design-from-reference](skills/pipeline/design-from-reference) | pipeline | Reference images → `DESIGN.md` tokens/components, screenshot-compare loop |
-| [ticket-ledger](skills/pipeline/ticket-ledger) | pipeline | Vertical-slice tickets + `STATE.md` ledger for fresh agents |
-| [ticket-run](skills/pipeline/ticket-run) | pipeline | One ticket per session/subagent, context hygiene, orchestrator mode |
-| [verify-ticket](skills/pipeline/verify-ticket) | pipeline | Manual test pack, review pass, bugs → tickets |
-| [branch-per-feature](skills/workflow/branch-per-feature) | workflow | Branch per update, `--no-ff` merge to main |
-| [commit-and-changelog](skills/workflow/commit-and-changelog) | workflow | Commit per major change, keep CHANGELOG |
-| [terse-report](skills/workflow/terse-report) | workflow | Short, outcome-first reports |
-| [skill-vetting](skills/workflow/skill-vetting) | workflow | Licence/read/overlap check before adding a skill |
+| [quiet-ui-taste](skills/design/quiet-ui-taste) | auto | Calm, premium product UI: tokens, motion, components, states, a11y, anti-slop audit |
+| [ship-loop](skills/pipeline/ship-loop) | auto | Idea → spec → design spec → tickets + `STATE.md` → one ticket per session → manual test pack. One skill; phases are reference files read only when needed |
+| [work-habits](skills/workflow/work-habits) | auto | Branch per change, commit + CHANGELOG, short reports |
+| [grill-me](skills/pipeline/grill-me) | manual `/grill-me` | One-question-at-a-time interview with recommended answers |
+| [skill-vetting](skills/workflow/skill-vetting) | manual `/skill-vetting` | Licence/read/overlap check before adding a skill |
+
+### Context budget
+Every *auto* skill puts its name + description in context every session (~150 tokens each); the body loads only when triggered, and `references/` files only when read. Manual skills (`disable-model-invocation: true`) cost nothing until you type `/name`. Rule: add a skill only if it can't be a reference file inside an existing one.
 
 The full idea-to-ship loop is in [WORKFLOW.md](WORKFLOW.md).
 

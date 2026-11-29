@@ -1,14 +1,9 @@
----
-name: ticket-ledger
-description: Create an implementation plan as vertical-slice tickets plus a STATE.md ledger that any fresh agent reads first. Use after the spec (and design spec) exist, when planning a build, or when work spans multiple chat sessions or agents and context keeps filling up.
----
-
 # Ticket ledger
 
 Goal: any **fresh agent with an empty context** can pick one ticket, finish it, and leave the project in a state the next agent can trust.
 
 ## Inputs
-`docs/SPEC.md` (required; run `spec-from-idea` if missing), `docs/DESIGN.md` + `design/refs/` (if UI). Read them fully once. Use templates in `templates/`.
+`docs/SPEC.md` (required; run spec step (`references/spec.md`) if missing), `docs/DESIGN.md` + `design/refs/` (if UI). Read them fully once. Use templates in `../templates/`.
 
 ## Outputs
 - `docs/STATE.md`: the **ledger**. Short (≤ ~120 lines). First file any agent reads.
@@ -27,7 +22,7 @@ Goal: any **fresh agent with an empty context** can pick one ticket, finish it, 
 9. No ticket depends on information that exists only in chat. If it matters, it is in a file.
 
 ## STATE.md contract
-Sections in order: *Read order* · *Repo rules (≤10 lines)* · *Board table* (ID, title, layer, status `todo|doing|review|test|done|blocked`, blocked-by, branch) · *Decisions log* (date, 1 line) · *Open questions* · *Handoff note* (what the last session did, what's next, gotchas). Only `ticket-run` updates it, and only the row/sections it touched.
+Sections in order: *Read order* · *Repo rules (≤10 lines)* · *Board table* (ID, title, layer, status `todo|doing|review|test|done|blocked`, blocked-by, branch) · *Decisions log* (date, 1 line) · *Open questions* · *Handoff note* (what the last session did, what's next, gotchas). Only run step (`references/run.md`) updates it, and only the row/sections it touched.
 
 ## After writing
-Print the board, the critical path, and which tickets can run in parallel. Ask the user to review T-00 and the first two slices only; then start with `ticket-run`.
+Print the board, the critical path, and which tickets can run in parallel. Ask the user to review T-00 and the first two slices only; then start with run step (`references/run.md`).

@@ -1,8 +1,3 @@
----
-name: verify-ticket
-description: Produce a manual test pack for a finished ticket (steps, seed data, expected results, edge cases), run automated checks, review the diff against acceptance criteria, and turn user-reported failures into bug tickets. Use when a ticket reaches `test`/`review`, or the user says "how do I test this", "review this", or reports a bug.
----
-
 # Verify ticket
 
 The user tests manually, so make that fast, repeatable and precise.

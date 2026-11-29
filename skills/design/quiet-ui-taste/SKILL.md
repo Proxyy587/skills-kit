@@ -1,6 +1,6 @@
 ---
 name: quiet-ui-taste
-description: Craft calm, premium product UI (apps, dashboards, settings, chat, tools) that doesn't look AI-generated. Tonal surfaces instead of borders and shadows, one primary action, a small token system, one motion per interaction kind, every state designed, accessible by default. Use when building, restyling or reviewing app screens and components, or when the user says "cleaner", "less slop", "more premium", "quieter" or "feels off". For marketing/brand pages pair it with frontend-design.
+description: Craft calm, premium product UI (apps, dashboards, settings, chat) that does not look AI-generated: tonal surfaces, one primary action, small token scales, one motion per kind, all states designed, accessible. Use when building, restyling or reviewing app screens, or when the user says "cleaner", "less slop" or "more premium".
 ---
 
 # Quiet UI taste

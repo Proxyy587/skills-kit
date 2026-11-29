@@ -3,26 +3,26 @@
 Four cycles, each ending in a **file**, so no cycle depends on chat history.
 
 ```
-RESEARCH            DESIGN                  IMPLEMENT                      TEST + REVIEW
-grill-me        →   design-from-reference → ticket-ledger → ticket-run →   verify-ticket
-spec-from-idea      (refs → DESIGN.md)      (STATE.md +     (1 ticket =    (manual pack,
-(docs/SPEC.md)                               tickets/)       1 fresh ctx)   review, bugs→tickets)
+RESEARCH          DESIGN           IMPLEMENT                    TEST + REVIEW
+/grill-me    →    refs → DESIGN →  ledger → run (1 ticket =  →  manual pack, review,
+spec → SPEC.md                      1 fresh session)             bugs → tickets
+         (all phases are one skill: ship-loop)
 ```
 
 | Cycle | Skill | Produces |
 |---|---|---|
-| Research | `grill-me` → `spec-from-idea` | `docs/decisions.md`, `docs/SPEC.md` |
-| Design | `design-from-reference` (+ `quiet-ui-taste`) | `docs/DESIGN.md`, `design/refs/*` |
-| Implement | `ticket-ledger` → `ticket-run` | `docs/STATE.md`, `docs/tickets/T-XX-*.md`, commits |
-| Test/review | `verify-ticket` | `docs/tests/T-XX.md`, review findings, bug tickets |
-Supporting: `branch-per-feature`, `commit-and-changelog`, `terse-report`, `skill-vetting`.
+| Research | `/grill-me` → `ship-loop` (spec) | `docs/decisions.md`, `docs/SPEC.md` |
+| Design | `ship-loop` (design) + `quiet-ui-taste` | `docs/DESIGN.md`, `design/refs/*` |
+| Implement | `ship-loop` (ledger → run) | `docs/STATE.md`, `docs/tickets/T-XX-*.md`, commits |
+| Test/review | `ship-loop` (verify) | `docs/tests/T-XX.md`, review findings, bug tickets |
+Supporting: `work-habits` (git + reports), `/skill-vetting`.
 
 ## Session rhythm
 1. New idea → `/grill-me`. Save decisions.
-2. `/spec-from-idea`. You review only the cut line and risks.
-3. UI? Drop refs in `design/refs/`, `/design-from-reference`.
-4. `/ticket-ledger`. Review T-00 and the first two slices.
-5. Per ticket: **fresh session** → "read docs/STATE.md and do the next ticket" (`ticket-run`). When it reports done: `/clear`.
+2. "write the spec" (ship-loop). You review only the cut line and risks.
+3. UI? Drop refs in `design/refs/`, "design from these refs".
+4. "plan the tickets". Review T-00 and the first two slices.
+5. Per ticket: **fresh session** → "read docs/STATE.md and do the next ticket" (ship-loop run). When it reports done: `/clear`.
 6. You test with `docs/tests/T-XX.md`; paste failures in the "Report back" format.
 7. Repeat. Use orchestrator mode ("run the board") once the first few tickets prove the plan.
 
