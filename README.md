@@ -19,12 +19,17 @@ The full idea-to-ship loop is in [WORKFLOW.md](WORKFLOW.md).
 
 Third-party skills I use but don't copy are listed in [third-party.md](third-party.md).
 
-## Install
+## Install (per project)
 
 ```sh
-git clone https://github.com/Proxyy587/skills-kit && cd skills-kit
-./install.sh        # symlinks into ~/.claude/skills; edits in the repo apply immediately
+git clone https://github.com/Proxyy587/skills-kit ~/Developer/skills-kit
+~/Developer/skills-kit/install.sh /path/to/project quiet-ui-taste ship-loop   # chosen skills
+~/Developer/skills-kit/install.sh /path/to/project                            # all skills
+~/Developer/skills-kit/install.sh --list                                      # what's available
+~/Developer/skills-kit/install.sh --global work-habits                        # optional: user-wide
 ```
+
+Skills are symlinked into `<project>/.claude/skills/`, so repo edits apply immediately. Existing entries are never overwritten.
 
 ## Add a skill
 
